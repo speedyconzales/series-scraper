@@ -17,11 +17,11 @@ class LanguageError(Exception):
 
 def get_bs_href_by_language(url, language, provider, season, episode):
     bs_language_mapping = {
-            "Deutsch": "de",
-            "Ger-Sub": "des",
-            "Eng-Sub": "jps",
-            "English": "en",
-        }
+        "Deutsch": "de",
+        "Ger-Sub": "des",
+        "Eng-Sub": "jps",
+        "English": "en",
+    }
     html_response = urllib.request.urlopen(f"{url}{season}/{bs_language_mapping.get(language)}")
     soup = BeautifulSoup(html_response, "html.parser")
     episode_has_language = False
@@ -37,7 +37,7 @@ def get_bs_href_by_language(url, language, provider, season, episode):
     if not episode_has_language:
         raise LanguageError(logger.error(f"Episode {episode} in season {season} does not support language '{language}'"))
     raise ProviderError(
-        logger.error(f"Provider '{provider} does not have a download for episode '{episode}' season '{season}' in language '{language}'")
+        logger.error(f"Provider '{provider}' does not have a download for episode '{episode}' season '{season}' in language '{language}'")
     )
 
 
@@ -57,7 +57,7 @@ def get_href_by_language(html_response, language, provider, season, episode, sit
         if not language_buttons:
             raise LanguageError(
                 logger.error(
-                    f"Episode {episode} in season {season} does not support language '{language}'."
+                    f"Episode '{episode}' in season '{season}' does not support language '{language}'."
                 )
             )
         for button in language_buttons:
@@ -87,5 +87,5 @@ def get_href_by_language(html_response, language, provider, season, episode, sit
             href = provider_li_element.get("data-link-target", "")
             return href
         raise ProviderError(
-            logger.error(f"Provider '{provider} does not have a download for episode '{episode}' season '{season}' in language '{language}'")
+            logger.error(f"Provider '{provider}' does not have a download for episode '{episode}' season '{season}' in language '{language}'")
         )
