@@ -83,7 +83,7 @@ def main():
 
     os.makedirs(output_path, exist_ok=True)
 
-    providers = ["Vidmoly", "SpeedFiles", "Doodstream", "Streamtape", "Vidoza", "VOE", "LoadX"] if not provider else provider
+    providers = ["Doodstream", "Vidoza", "VOE", "Vidmoly", "SpeedFiles", "Streamtape", "LoadX"] if not provider else provider
 
     for season in seasons:
         season_path = f"{output_path}/Season {season:02}"
